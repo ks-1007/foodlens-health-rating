@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>FoodLens Health Rating</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">Open Food Facts lookup</p>
+        <h1>FoodLens Health Rating</h1>
+      </div>
+      <div class="header-score">
+        <span id="header-stars">--</span>
+        <span>estimated stars</span>
+      </div>
+    </header>
+
+    <main class="app-shell">
+      <section class="control-surface" aria-label="Food search and barcode scanning">
+        <div class="mode-tabs" role="tablist" aria-label="Lookup mode">
+          <button class="mode-tab is-active" type="button" data-mode="search" role="tab" aria-selected="true">Search</button>
+          <button class="mode-tab" type="button" data-mode="scan" role="tab" aria-selected="false">Scan</button>
+        </div>
+
+        <div class="mode-panel is-active" id="search-panel">
+          <form class="lookup-form" id="search-form">
+            <label for="search-input">Food name or brand</label>
+            <div class="input-row">
+              <input id="search-input" name="search" type="search" placeholder="Try oats, yoghurt, cereal" autocomplete="off">
+              <button type="submit">Search</button>
+            </div>
+          </form>
+          <div id="search-status" class="status-line" role="status"></div>
+          <div id="results" class="results-grid" aria-live="polite"></div>
+        </div>
+
+        <div class="mode-panel" id="scan-panel">
+          <div class="scanner-shell">
+            <video id="scanner-video" playsinline muted></video>
+            <div class="scanner-frame" aria-hidden="true"></div>
+            <p id="scanner-status" class="scanner-status">Camera scanner is ready when your browser supports barcode detection.</p>
+          </div>
+
+          <div class="scanner-actions">
+            <button id="start-scan" type="button">Start camera</button>
+            <button id="stop-scan" type="button" class="secondary">Stop</button>
+          </div>
+
+          <form class="lookup-form" id="barcode-form">
+            <label for="barcode-input">Barcode number</label>
+            <div class="input-row">
+              <input id="barcode-input" name="barcode" inputmode="numeric" pattern="[0-9]*" placeholder="Example: 3017620422003">
+              <button type="submit">Look up</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <section class="detail-surface" aria-live="polite">
+        <div id="empty-state" class="empty-state">
+          <p class="eyebrow">Ready</p>
+          <h2>Search or scan a packaged food barcode.</h2>
+          <p>The app estimates a 0.5 to 5.0 star rating from nutrition per 100g/100mL, then shows the exact nutrients that shaped the score.</p>
+        </div>
+
+        <article id="product-detail" class="product-detail hidden"></article>
+      </section>
+    </main>
+
+    <template id="result-template">
+      <button class="result-card" type="button">
+        <span class="result-image-wrap">
+          <img class="result-image" alt="">
+        </span>
+        <span class="result-copy">
+          <strong class="result-name"></strong>
+          <span class="result-brand"></span>
+          <span class="result-meta"></span>
+        </span>
+        <span class="result-stars"></span>
+      </button>
+    </template>
+
+    <script src="/app.js" defer></script>
+  </body>
+</html>

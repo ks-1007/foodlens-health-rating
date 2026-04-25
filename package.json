@@ -1,0 +1,17 @@
+{
+  "name": "health-food-rating-app",
+  "version": "1.0.0",
+  "description": "A full-stack food health rating app with search and barcode scanning.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [
+    "food",
+    "health",
+    "barcode",
+    "open-food-facts"
+  ],
+  "author": "",
+  "license": "MIT"
+}
